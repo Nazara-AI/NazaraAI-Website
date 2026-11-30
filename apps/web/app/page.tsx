@@ -335,8 +335,8 @@ export default function Home() {
           <div className="relative mx-auto flex max-w-6xl flex-col items-center gap-14 px-4 pt-16 pb-16 sm:px-6 sm:pt-24 sm:pb-24">
             <div className="flex flex-col items-center text-center">
               <h1 className="max-w-5xl text-[2.6rem] leading-[1.04] font-extrabold tracking-tight sm:text-6xl lg:text-[5rem]">
-                <HeroLine words={["Design", "checks", "for"]} start={0} />
-                <HeroLine words={["offshore", "structures."]} start={3} className="text-brand" />
+                <HeroLine words={["AI", "for", "Offshore"]} start={0} />
+                <HeroLine words={["Structural", "Design."]} start={3} className="text-brand" />
               </h1>
               <p className="hero-in mt-7 max-w-3xl text-balance text-xl font-semibold tracking-tight text-ink sm:text-2xl lg:text-[1.75rem] lg:leading-snug" style={{ animationDelay: "0.4s" }}>
                 Automated QA/QC for drawings, calculations and analysis models.

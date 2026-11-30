@@ -16,6 +16,7 @@ export type Supporter = {
 };
 
 export const SUPPORTERS: Supporter[] = [
-  { name: "Ocean Startup Project", logo: "/partners/ocean-startup-project.png" },
-  { name: "Genesis", logo: "/partners/genesis.png" },
+  { name: "Ocean Startup Project", logo: "/partners/ocean-startup-project.png", href: "https://www.oceanstartupproject.ca/" },
+  { name: "Genesis", logo: "/partners/genesis.png", href: "https://www.genesiscentre.ca/" },
+  { name: "Propel ICT", logo: "/partners/propel-ict.png", href: "https://www.propelict.com/" },
 ];
