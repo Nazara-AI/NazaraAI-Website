@@ -16,7 +16,7 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
       <div className="bg-deep px-4 py-2 text-center text-xs text-white/80 sm:text-[13px]">
         <span className="font-mono text-brand-bright">Early Access</span>
         <span className="mx-2 text-white/30">/</span>
-        Now enrolling offshore engineering teams for pilot reviews.{" "}
+        Now taking pilot projects from offshore engineering teams.{" "}
         <a href="#early-access" className="font-medium text-white underline-offset-4 hover:underline">
           Apply →
         </a>

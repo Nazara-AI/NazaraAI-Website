@@ -67,9 +67,9 @@ export default function UseCasesPage() {
                 Offshore structural QA/QC use cases
               </h1>
               <p className="mt-6 text-base text-ink-soft sm:text-lg">
-                Nazara AI runs review agents across offshore structural packages for jackets, topsides,
-                foundations and secondary steel. These are the four review passes it carries out — each
-                one producing evidence-linked findings that a checking engineer accepts or rejects.
+                Nazara checks offshore structural packages for jackets, topsides, foundations and
+                secondary steel. These are the four review passes it runs. Each one produces referenced
+                findings that a checking engineer accepts or rejects.
               </p>
             </div>
           </div>

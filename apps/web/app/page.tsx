@@ -18,10 +18,10 @@ import { USE_CASES } from "./use-cases/data";
 type Severity = "High" | "Medium" | "Low";
 
 const DEMO_STEPS = [
-  "Read the drawing set — 42 sheets, 6 revisions",
-  "Extract members, sections, weld and NDT callouts",
-  "Cross-check against the in-place analysis output",
-  "Draft findings with sheet and model references",
+  "Read 42 sheets across 6 revisions",
+  "Extracted members, sections, welds and NDT callouts",
+  "Compared the drawings with the in-place analysis output",
+  "Drafted findings with sheet and model references",
 ];
 
 const DEMO_FINDINGS: { severity: Severity; title: string; ref: string }[] = [
@@ -51,21 +51,21 @@ const SEVERITY_STYLE: Record<Severity, string> = {
 const PILLARS: { tag: string; title: string; lead: string; body: string }[] = [
   {
     tag: "01",
-    title: "Engineering-aware checks",
-    lead: "Reads drawings, calculations and model output the way a checker does.",
-    body: "Members, sections, connections, weld and inspection callouts are pulled into structured data, so checks run against what the drawing actually says.",
+    title: "Reads the documents item by item",
+    lead: "Drawings, calculations and model output are read in detail.",
+    body: "Members, sections, connections, welds and inspection callouts are extracted into structured data, so each check runs against what is actually on the sheet.",
   },
   {
     tag: "02",
-    title: "Offshore structural context",
-    lead: "Built for jackets, topsides, foundations and their secondary steel.",
-    body: "Checks are framed around the codes, client specifications and project design basis your work is reviewed against.",
+    title: "Set up for offshore structures",
+    lead: "Jackets, topsides, foundations and their secondary steel.",
+    body: "Checks are set up around the codes, client specifications and design basis your project is reviewed against.",
   },
   {
     tag: "03",
-    title: "Agentic review workflows",
-    lead: "AI agents carry out the repetitive review passes end to end.",
-    body: "They cross-reference the set, trace every finding back to a sheet or model reference, and hand the engineer a list to accept or reject.",
+    title: "The same passes on every package",
+    lead: "Repetitive review passes run the same way each time.",
+    body: "Each pass cross-references the set and records where every finding came from, so the checker starts from a referenced list instead of a blank mark-up.",
   },
 ];
 
@@ -80,53 +80,53 @@ const BASIS = ["API RP 2A", "ISO 19902", "NORSOK N-004", "DNV-RP-C203", "AWS D1.
 
 const STRUCTURES = ["Jackets", "Topsides", "Foundations", "Secondary steel"];
 
-const AGENT_TRACE: { agent: string; task: string; status: "done" | "running" | "queued" }[] = [
-  { agent: "extract", task: "42 sheets → 1,318 callouts", status: "done" },
-  { agent: "cross-check", task: "drawings ↔ in-place model", status: "done" },
-  { agent: "compliance", task: "weld & NDT vs. client spec", status: "running" },
-  { agent: "draft", task: "findings with references", status: "queued" },
+const REVIEW_LOG: { step: string; task: string; status: "done" | "running" | "queued" }[] = [
+  { step: "extract", task: "42 sheets → 1,318 callouts", status: "done" },
+  { step: "cross-check", task: "drawings ↔ in-place model", status: "done" },
+  { step: "spec check", task: "weld & NDT vs. client spec", status: "running" },
+  { step: "draft", task: "findings with references", status: "queued" },
 ];
 
 const PLATFORM_POINTS = [
-  "Structured extraction, not summaries",
-  "Every finding cites a sheet or model reference",
-  "Engineers accept, reject or comment on each item",
+  "Members, sections, welds and callouts extracted as data",
+  "Each finding cites a drawing sheet or model member",
+  "Engineers accept, reject or comment on every item",
 ];
 
 const STEPS = [
   {
     n: "01",
     title: "Upload the package",
-    body: "Drawing sets, calculation reports and analysis output from the project you want reviewed.",
+    body: "Drawing sets, calculation reports and analysis output for the scope you want checked.",
   },
   {
     n: "02",
-    title: "Agents run the review",
-    body: "Consistency, completeness and compliance checks run across the whole set, not a sample of it.",
+    title: "Nazara runs the checks",
+    body: "Consistency, completeness and specification checks run across every sheet you upload.",
   },
   {
     n: "03",
     title: "Engineers decide",
-    body: "Every finding comes with its evidence. Your checker accepts, rejects or comments, then exports the record.",
+    body: "Your checker accepts, rejects or comments on each finding, then exports the record.",
   },
 ];
 
 const COMPARE = [
-  ["Sampled spot checks on large drawing sets", "Every sheet and every callout reviewed"],
-  ["Model and drawing mismatches found late", "Mismatches flagged as soon as the package lands"],
-  ["Findings scattered across emails and mark-ups", "One list, each finding linked to its evidence"],
-  ["Senior engineers on repetitive checking", "Senior engineers on the judgement calls"],
+  ["Spot checks on a sample of a large drawing set", "Every uploaded sheet checked"],
+  ["Model and drawing mismatches found at fabrication", "Mismatches flagged at the first check"],
+  ["Findings spread across emails and mark-ups", "One list, each finding with its reference"],
+  ["Senior engineers looking up values by hand", "Senior engineers spending their time on judgement"],
 ];
 
 /* ------------------------------------------------------------------ */
 /* Small pieces                                                        */
 /* ------------------------------------------------------------------ */
 
-type FlowIcon = "file" | "bot" | "check" | "flag";
+type FlowIcon = "file" | "search" | "check" | "flag";
 
-const FLOW: { icon: FlowIcon; label: string; meta: string; tone?: "agent" | "flag" }[] = [
+const FLOW: { icon: FlowIcon; label: string; meta: string; tone?: "active" | "flag" }[] = [
   { icon: "file", label: "Drawings", meta: "42 sheets" },
-  { icon: "bot", label: "Agents", meta: "3 running", tone: "agent" },
+  { icon: "search", label: "Review", meta: "3 passes", tone: "active" },
   { icon: "check", label: "Checks", meta: "1,318 run" },
   { icon: "flag", label: "Findings", meta: "2 flagged", tone: "flag" },
 ];
@@ -139,11 +139,10 @@ function Icon({ name, className = "h-5 w-5" }: { name: FlowIcon; className?: str
         <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
       </>
     ),
-    bot: (
+    search: (
       <>
-        <path d="M12 8V4H8" />
-        <rect width="16" height="12" x="4" y="8" rx="2" />
-        <path d="M2 14h2M20 14h2M15 13v2M9 13v2" />
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
       </>
     ),
     check: (
@@ -175,10 +174,10 @@ function Icon({ name, className = "h-5 w-5" }: { name: FlowIcon; className?: str
   );
 }
 
-function AgentFlow() {
+function ReviewFlow() {
   return (
     <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-5 sm:px-5">
-      <ol className="flex items-start" aria-label="Review flow: drawings, agents, checks, findings">
+      <ol className="flex items-start" aria-label="Review flow: drawings, review, checks, findings">
         {FLOW.map((n, i) => (
           <li key={n.label} className="flex flex-1 items-start last:flex-none">
             <div className="flex w-16 shrink-0 flex-col items-center text-center sm:w-20">
@@ -186,12 +185,12 @@ function AgentFlow() {
                 className={`relative flex h-11 w-11 items-center justify-center rounded-xl ring-1 ring-inset sm:h-12 sm:w-12 ${
                   n.tone === "flag"
                     ? "bg-amber-400/10 text-amber-400 ring-amber-400/30"
-                    : n.tone === "agent"
+                    : n.tone === "active"
                       ? "bg-brand-bright/15 text-brand-bright ring-brand-bright/40"
                       : "bg-white/5 text-white/80 ring-white/15"
                 }`}
               >
-                {n.tone === "agent" && (
+                {n.tone === "active" && (
                   <span className="flow-ping absolute inset-0 rounded-xl ring-1 ring-brand-bright/50" />
                 )}
                 <Icon name={n.icon} />
@@ -233,10 +232,10 @@ function ReviewPanel() {
 
       <div className="space-y-5 p-4 sm:p-5">
         <div className="reveal rounded-lg bg-paper px-3.5 py-3 text-sm text-ink-soft" style={{ animationDelay: "0.1s" }}>
-          <span className="font-mono text-xs text-muted">Engineer →</span>
+          <span className="font-mono text-xs text-muted">Scope</span>
           <p className="mt-1">
-            “Check the brace connection drawings against the in-place analysis and flag anything that
-            doesn’t match. Don’t change anything — show me the list.”
+            Brace connection drawings S-1201 to S-1215, checked against the in-place analysis model.
+            Report only. No changes to the drawings.
           </p>
         </div>
 
@@ -374,8 +373,8 @@ export default function Home() {
         {/* Tagline band */}
         <section className="border-b border-line bg-white">
           <p className="mx-auto max-w-6xl px-4 py-7 text-center text-lg font-semibold tracking-tight sm:px-6 sm:text-2xl">
-            AI-assisted. <span className="text-muted">Engineer-led.</span>{" "}
-            <span className="text-brand">Engineer-approved.</span>
+            Every finding is reviewed and signed off by{" "}
+            <span className="text-brand">a qualified engineer.</span>
           </p>
         </section>
 
@@ -386,13 +385,14 @@ export default function Home() {
               <div>
                 <Eyebrow>Platform</Eyebrow>
                 <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
-                  Built for the way structural work is <span className="text-brand">checked.</span>
+                  What Nazara <span className="text-brand">checks.</span>
                 </h2>
               </div>
               <div>
                 <p className="text-ink-soft">
-                  General-purpose AI summarises documents. Nazara AI is built to verify them — with the
-                  structure, references and evidence a checking engineer needs.
+                  Nazara reads drawings, calculations and analysis output and turns them into data a
+                  checker can work with. Every finding points to the sheet or model member it came from,
+                  and nothing is closed until an engineer has decided on it.
                 </p>
                 <ul className="mt-5 space-y-2">
                   {PLATFORM_POINTS.map((pt) => (
@@ -410,7 +410,7 @@ export default function Home() {
             </div>
 
             <div className="mt-14 grid gap-5 lg:grid-cols-6">
-              {/* 01 — Engineering-aware checks (wide) */}
+              {/* 01: Reads the documents (wide) */}
               <article className="group overflow-hidden rounded-2xl border border-line bg-white transition hover:border-brand/40 hover:shadow-[0_16px_48px_-24px_rgba(22,101,51,0.4)] lg:col-span-4">
                 <div className="grid h-full md:grid-cols-[1fr_1.15fr]">
                   <div className="flex flex-col p-6 sm:p-8">
@@ -469,14 +469,14 @@ export default function Home() {
                     <div className="mt-4 flex items-center gap-2 rounded-lg border border-dashed border-brand/30 bg-brand-tint/60 px-3 py-2.5 text-[12px] text-brand md:mt-auto">
                       <Arrow />
                       <span>
-                        2 findings drafted with sheet references — sent to the checker for review
+                        2 findings drafted with sheet references and sent to the checker
                       </span>
                     </div>
                   </div>
                 </div>
               </article>
 
-              {/* 02 — Offshore context (narrow) */}
+              {/* 02: Offshore structures (narrow) */}
               <article className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white p-6 transition hover:border-brand/40 hover:shadow-[0_16px_48px_-24px_rgba(22,101,51,0.4)] sm:p-8 lg:col-span-2">
                 <span className="font-mono text-xs text-brand">{PILLARS[1].tag}</span>
                 <h3 className="mt-4 text-xl font-bold tracking-tight">{PILLARS[1].title}</h3>
@@ -494,21 +494,21 @@ export default function Home() {
                 </div>
               </article>
 
-              {/* 03 — Agentic workflows (dark) */}
+              {/* 03: Repeatable passes (dark) */}
               <article className="flex flex-col overflow-hidden rounded-2xl border border-deep bg-deep p-6 text-white sm:p-8 lg:col-span-3">
                 <span className="font-mono text-xs text-brand-bright">{PILLARS[2].tag}</span>
                 <h3 className="mt-4 text-xl font-bold tracking-tight">{PILLARS[2].title}</h3>
                 <p className="mt-3 font-medium text-white/90">{PILLARS[2].lead}</p>
                 <p className="mt-2 text-sm text-white/60">{PILLARS[2].body}</p>
-                <AgentFlow />
+                <ReviewFlow />
                 <div className="mt-4 rounded-xl border border-white/10 bg-deep-2/80 p-4 font-mono text-[11.5px]">
                   <div className="mb-3 flex items-center justify-between text-[10px] uppercase tracking-wider text-white/40">
-                    <span>run · jacket-brace-connections</span>
+                    <span>review log · jacket-brace-connections</span>
                     <span>illustrative</span>
                   </div>
                   <ul className="space-y-2">
-                    {AGENT_TRACE.map((a) => (
-                      <li key={a.agent} className="flex items-center gap-3">
+                    {REVIEW_LOG.map((a) => (
+                      <li key={a.step} className="flex items-center gap-3">
                         <span
                           className={`h-1.5 w-1.5 shrink-0 rounded-full ${
                             a.status === "done"
@@ -518,7 +518,7 @@ export default function Home() {
                                 : "bg-white/25"
                           }`}
                         />
-                        <span className="w-24 shrink-0 text-brand-bright">{a.agent}</span>
+                        <span className="w-24 shrink-0 text-brand-bright">{a.step}</span>
                         <span className="min-w-0 flex-1 truncate text-white/70">{a.task}</span>
                         <span className="shrink-0 text-white/35">{a.status}</span>
                       </li>
@@ -527,14 +527,14 @@ export default function Home() {
                 </div>
               </article>
 
-              {/* 04 — Traceable record */}
+              {/* 04: QA/QC record */}
               <article className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white p-6 transition hover:border-brand/40 hover:shadow-[0_16px_48px_-24px_rgba(22,101,51,0.4)] sm:p-8 lg:col-span-3">
                 <span className="font-mono text-xs text-brand">04</span>
-                <h3 className="mt-4 text-xl font-bold tracking-tight">Traceable by default</h3>
-                <p className="mt-3 font-medium text-ink">Every finding carries its evidence and its decision.</p>
+                <h3 className="mt-4 text-xl font-bold tracking-tight">A record you can hand over</h3>
+                <p className="mt-3 font-medium text-ink">Each finding keeps its requirement, evidence and decision together.</p>
                 <p className="mt-2 text-sm text-ink-soft">
-                  Requirement, evidence and engineer decision stay linked, so the review becomes a QA/QC
-                  record you can hand to internal review or a certifying body.
+                  The finished review exports as a QA/QC record for internal review or a certifying
+                  body.
                 </p>
                 <div className="mt-6 rounded-xl border border-line bg-paper/60 p-4">
                   <div className="flex items-start gap-3">
@@ -578,7 +578,7 @@ export default function Home() {
             </div>
 
             <div className="mt-8 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-              <span className="font-mono text-[11px] uppercase tracking-wider text-muted">Framed around</span>
+              <span className="font-mono text-[11px] uppercase tracking-wider text-muted">Reviewed against</span>
               <div className="flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs text-ink-soft">
                 {BASIS.map((b) => (
                   <span key={b}>{b}</span>
@@ -595,14 +595,15 @@ export default function Home() {
               <div className="max-w-xl">
                 <Eyebrow dark>How it works</Eyebrow>
                 <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
-                  From issued package to reviewed record.
+                  How a review runs.
                 </h2>
                 <p className="mt-4 text-white/65">
-                  Agents do the passes that take days by hand. Engineers keep every decision.
+                  You upload a package, Nazara runs the checks, and your engineers decide what goes back
+                  to the design team.
                 </p>
                 <div className="mt-8 flex items-center gap-3 font-mono text-xs text-white/50">
                   <span className="h-px w-8 bg-brand-bright" />
-                  Every member checked, level by level
+                  Illustration: a jacket checked level by level
                 </div>
               </div>
               <div className="relative">
@@ -631,7 +632,7 @@ export default function Home() {
             <div className="max-w-2xl">
               <Eyebrow>Use cases</Eyebrow>
               <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
-                Structural QA/QC in practice.
+                Where teams use it.
               </h2>
             </div>
 
@@ -651,9 +652,9 @@ export default function Home() {
         <section className="border-y border-line bg-white px-4 py-20 sm:px-6 sm:py-28">
           <div className="mx-auto max-w-6xl">
             <div className="max-w-2xl">
-              <Eyebrow>Why Nazara AI</Eyebrow>
+              <Eyebrow>Before and after</Eyebrow>
               <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
-                Less time checking. More time engineering.
+                What changes for the checking team.
               </h2>
             </div>
             <div className="mt-12 overflow-hidden rounded-2xl border border-line">
@@ -676,7 +677,7 @@ export default function Home() {
           <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.6fr]">
             <div>
               <Eyebrow>FAQ</Eyebrow>
-              <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">Questions engineers ask.</h2>
+              <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">Common questions.</h2>
               <p className="mt-4 text-ink-soft">
                 Something else?{" "}
                 <a href="mailto:contact@nazara.ai" className="font-medium text-brand underline-offset-4 hover:underline">
