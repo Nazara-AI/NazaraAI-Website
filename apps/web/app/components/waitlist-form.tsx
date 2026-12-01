@@ -46,7 +46,7 @@ export function WaitlistForm() {
           ✓
         </div>
         <p className="mt-4 text-lg font-semibold">You&apos;re on the list.</p>
-        <p className="mt-2 text-ink-soft">Thanks for signing up — we&apos;ll be in touch soon.</p>
+        <p className="mt-2 text-ink-soft">Thanks for signing up. We&apos;ll be in touch soon.</p>
       </div>
     );
   }
@@ -104,7 +104,7 @@ export function WaitlistForm() {
         disabled={loading}
         className="mt-2 rounded-lg bg-brand px-6 py-3 font-semibold text-white transition hover:bg-brand-dark disabled:opacity-60"
       >
-        {loading ? "Submitting..." : "Join Waitlist / Request Early Access"}
+        {loading ? "Sending..." : "Request early access"}
       </button>
       <p className="text-center text-xs text-muted">We&apos;ll only use your details to contact you about early access.</p>
     </form>

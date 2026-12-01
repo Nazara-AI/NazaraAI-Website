@@ -14,7 +14,7 @@ export const SITE = {
     "Automated QA/QC for offshore structural drawings, calculations and analysis models, with a referenced list of findings for your engineers to review and sign off.",
   /** One-sentence definition, written to be quoted verbatim by answer engines. */
   definition:
-    "Nazara AI is an AI-assisted QA/QC platform for offshore structural engineering that checks drawing sets, calculation reports and analysis models for inconsistencies, missing information and code or specification non-compliance, then hands a qualified engineer a list of evidence-linked findings to accept or reject.",
+    "Nazara AI is QA/QC software for offshore structural engineering. It checks drawing sets, calculation reports and analysis models for inconsistencies, missing information and departures from the code or specification, and gives a qualified engineer a list of referenced findings to accept or reject.",
   email: "contact@nazara.ai",
   linkedin: "https://www.linkedin.com/company/nazara-inc/",
   locale: "en_US",
@@ -33,7 +33,6 @@ export const SITE = {
     "NORSOK N-004",
     "DNV-RP-C203",
     "AWS D1.1",
-    "AI agents for engineering",
   ],
 } as const;
 
@@ -44,15 +43,19 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Does Nazara AI replace the checking engineer?",
-    a: "No. Agents do the repetitive review passes and draft findings with evidence. A qualified engineer reviews, accepts or rejects every finding, and owns the sign-off.",
+    a: "No. Nazara does the repetitive review passes and drafts findings with references. A qualified engineer reviews every finding, accepts or rejects it, and owns the sign-off.",
   },
   {
-    q: "Which structures and standards is it built for?",
-    a: "Offshore jackets, topsides, foundations and their secondary steel. Checks are framed around the codes and documents the work is reviewed against, such as API RP 2A, ISO 19902, NORSOK N-004, DNV-RP-C203 and AWS D1.1, plus the client specification and project design basis.",
+    q: "Which structures and standards does it cover?",
+    a: "Offshore jackets, topsides, foundations and their secondary steel. Checks are set up around the codes and documents the work is reviewed against, such as API RP 2A, ISO 19902, NORSOK N-004, DNV-RP-C203 and AWS D1.1, plus the client specification and project design basis.",
+  },
+  {
+    q: "Does it check member and connection capacities?",
+    a: "Only for the checks that have been set up for your code and connection types. Consistency, completeness and input checks run on every package. Capacity checks, such as bolt shear, bearing, block shear and prying for a bolted connection, are confirmed during scoping, so you know before a pilot starts which ones are covered.",
   },
   {
     q: "What kinds of files does it work with?",
-    a: "The early access program focuses on drawing sets (PDF), calculation reports and structural analysis output. Tell us what your workflow uses when you apply and we'll confirm fit.",
+    a: "The early access program covers drawing sets (PDF), calculation reports and structural analysis output. Tell us what your team uses when you apply and we will confirm whether it is supported.",
   },
   {
     q: "Who is Nazara AI for?",
@@ -64,7 +67,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "What does joining early access involve?",
-    a: "A short call to understand your QA/QC process, then a pilot on a package you choose. Early partners help shape which checks we build next.",
+    a: "A short call about your QA/QC process, then a pilot on a package you choose. What early partners need decides which checks we add next.",
   },
 ];
 
@@ -118,7 +121,7 @@ export function structuredData() {
           "Calculation input checks against the project design basis",
           "Code and client specification compliance review",
           "Evidence-linked findings that engineers accept, reject or comment on",
-          "Exportable, traceable QA/QC record",
+          "Exportable QA/QC record of every engineer decision",
         ],
       },
     ],

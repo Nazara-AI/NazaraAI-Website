@@ -16,7 +16,7 @@ describe("Home page waitlist form", () => {
     expect(screen.getByLabelText(/full name/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/email address/i)).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: /join waitlist \/ request early access/i })
+      screen.getByRole("button", { name: /request early access/i })
     ).toBeInTheDocument();
   });
 
@@ -27,7 +27,7 @@ describe("Home page waitlist form", () => {
     await user.type(screen.getByLabelText(/full name/i), "Ada Lovelace");
     await user.type(screen.getByLabelText(/email address/i), "ada@example.com");
     await user.type(screen.getByLabelText(/company/i), "Analytical Engines");
-    await user.click(screen.getByRole("button", { name: /join waitlist \/ request early access/i }));
+    await user.click(screen.getByRole("button", { name: /request early access/i }));
 
     await waitFor(() => {
       expect(screen.getByText(/you're on the list/i)).toBeInTheDocument();
@@ -55,7 +55,7 @@ describe("Home page waitlist form", () => {
 
     await user.type(screen.getByLabelText(/full name/i), "Ada Lovelace");
     await user.type(screen.getByLabelText(/email address/i), "ada@example.com");
-    await user.click(screen.getByRole("button", { name: /join waitlist \/ request early access/i }));
+    await user.click(screen.getByRole("button", { name: /request early access/i }));
 
     await waitFor(() => {
       expect(screen.getByRole("button")).not.toBeDisabled();

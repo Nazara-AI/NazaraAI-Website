@@ -146,8 +146,8 @@ export default async function UseCasePage({ params }: PageProps<"/use-cases/[slu
             </div>
 
             <p className="mt-12 rounded-xl border border-dashed border-brand/30 bg-brand-tint/60 px-5 py-4 text-sm text-brand">
-              AI-assisted, engineer-led: agents draft findings with evidence — a qualified engineer accepts or
-              rejects every one and owns the sign-off.
+              Nazara drafts the findings. A qualified engineer accepts or rejects every one and owns the
+              sign-off.
             </p>
           </div>
         </section>
